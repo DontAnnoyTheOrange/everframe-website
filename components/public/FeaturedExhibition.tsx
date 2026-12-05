@@ -158,7 +158,7 @@ export default function FeaturedExhibition({
           {items.map((it, i) => (
             <li
               key={it.id}
-              className="w-[78vw] shrink-0 snap-center sm:w-[46vw] lg:w-[30vw] lg:snap-none"
+              className="exhibition-card w-[78vw] shrink-0 snap-center sm:w-[46vw] lg:w-[30vw] lg:snap-none"
             >
               <Link
                 href={`/portfolio/${it.slug}`}

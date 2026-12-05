@@ -59,11 +59,14 @@ const FRAMES: FrameSpec[] = [
     scroll: 1.5,
   },
   {
-    src: "/photographer/studio-brown.webp",
+    // Replaces the old picture here, which showed the same portrait as the large hero photo.
+    // Ian working with a camera stabilizer at a live event. A tall 496 x 864 picture; the frame takes its
+    // proportions from the file, so nothing is stretched or cropped.
+    src: "/photographer/stabilizer.webp",
     x: -0.1,
     y: 0.7,
     z: -2.4,
-    height: 1.1,
+    height: 1.25,
     rotY: 0.22,
     rotZ: 0.1,
     float: 0.12,

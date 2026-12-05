@@ -13,12 +13,14 @@ import {
   SectionFallback,
   StudioSection,
 } from "@/components/public/HomeSections";
+import ChapterTransition from "@/components/public/ChapterTransition";
 import PackagesOverview from "@/components/public/PackagesOverview";
 import { CLOUD_NAME } from "@/lib/cloudinary/url";
 import { getCatalog } from "@/lib/data/catalog";
 import { getPortfolio } from "@/lib/data/portfolio";
 import { getSiteSettings, getTestimonials } from "@/lib/data/settings";
 import { formatPeso } from "@/lib/format";
+import { pickServicePhotos } from "@/lib/site/servicePhotos";
 
 export const revalidate = 60;
 
@@ -48,19 +50,30 @@ export default async function Home() {
         alt: c.cover!.alt_text,
       },
     }));
-  // Services. Each event type uses a real photo from the portfolio in that category when one exists.
-  const coverFor = (re: RegExp): ServiceImage => {
-    const c = (portfolio?.cards ?? []).find(
-      (x) => x.cover && re.test(x.category_slug),
-    );
-    return c?.cover && cloud
+  // Services. Each event type uses a real photo from the portfolio in that category, but never one that is
+  // already in the exhibition above (or in another service): see lib/site/servicePhotos.ts.
+  const picks = pickServicePhotos(
+    portfolio?.cards ?? [],
+    portfolio?.imagesByProject ?? {},
+    exhibit.map((e) => e.cover.publicId),
+    [
+      { key: "wedding", match: /wedd/ },
+      { key: "debut", match: /debut|birthday/ },
+      { key: "corporate", match: /corporate/ },
+      { key: "concert", match: /concert/ },
+      { key: "combo", match: null },
+    ],
+  );
+  const photoFor = (key: string): ServiceImage => {
+    const p = picks[key];
+    return p && cloud
       ? {
           kind: "cloud",
           cloud,
-          publicId: c.cover.cloudinary_public_id,
-          width: c.cover.width,
-          height: c.cover.height,
-          alt: c.cover.alt_text || `${c.title}, ${c.category_name}`,
+          publicId: p.publicId,
+          width: p.width,
+          height: p.height,
+          alt: p.alt,
         }
       : null;
   };
@@ -76,28 +89,28 @@ export default async function Home() {
       title: "Wedding photography",
       text: "From the preparations to the last dance: genuine, unposed moments of your day.",
       note: from("photo"),
-      image: coverFor(/wedd/),
+      image: photoFor("wedding"),
     },
     {
       key: "debut",
       title: "Debut & birthday photography",
       text: "Debuts, 7th birthdays and celebrations, with the people and details that make them yours.",
       note: from("photo"),
-      image: coverFor(/debut|birthday/),
+      image: photoFor("debut"),
     },
     {
       key: "corporate",
       title: "Corporate photography",
       text: "Launches, conferences and team events, covered clearly and professionally.",
       note: from("photo"),
-      image: coverFor(/corporate/),
+      image: photoFor("corporate"),
     },
     {
       key: "concert",
       title: "Concert photography",
       text: "Stage, crowd and atmosphere, captured as it happens.",
       note: from("photo"),
-      image: coverFor(/concert/),
+      image: photoFor("concert"),
     },
     {
       key: "video",
@@ -115,7 +128,7 @@ export default async function Home() {
       title: "Photo + Video",
       text: "One photographer and videographer for the whole day, so photos and film come from the same eyes.",
       note: from("photo_video"),
-      image: null,
+      image: photoFor("combo"),
     },
   ];
   return (
@@ -136,10 +149,20 @@ export default async function Home() {
           />
         )}
       </div>
-      <StudioSection
-        settings={settings}
-        homeBase={catalog?.homeBase ?? "Dasmariñas, Cavite"}
-      />
+      {/* Exhibition -> Meet the photographer: a camera rises, turns, its flash fires, then Ian. */}
+      {exhibit.length > 0 ? (
+        <ChapterTransition>
+          <StudioSection
+            settings={settings}
+            homeBase={catalog?.homeBase ?? "Dasmariñas, Cavite"}
+          />
+        </ChapterTransition>
+      ) : (
+        <StudioSection
+          settings={settings}
+          homeBase={catalog?.homeBase ?? "Dasmariñas, Cavite"}
+        />
+      )}
       <ServicesSection items={services} />
       {catalog && catalog.packages.length > 0 ? (
         <PackagesOverview catalog={catalog} />

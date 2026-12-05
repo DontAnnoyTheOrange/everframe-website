@@ -30,6 +30,14 @@ body {
   outline-offset: 3px;
 }
 
+/* The pinned exhibition has fixed vertical space. Keep each 4:5 card within the
+   space left after its heading and progress bar so the bottom caption stays visible. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .group[data-pinned="true"] .exhibition-card {
+    width: min(30vw, calc((100svh - 16rem) * 0.8));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

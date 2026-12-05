@@ -31,7 +31,10 @@ export function StudioSection({
     <section id="studio" className="scroll-mt-20 px-6 py-20 md:px-16 md:py-28">
       <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-20">
         <div className="relative mx-auto w-full max-w-md md:max-w-none">
-          <div className="border-line relative aspect-[4/5] overflow-hidden rounded-sm border">
+          <div
+            data-reveal="photo"
+            className="border-line relative aspect-[4/5] overflow-hidden rounded-sm border"
+          >
             <Image
               src="/photographer/portrait-bw.webp"
               alt="Black and white portrait of Ian Arzaga, photographer and founder of Everframe Productions, standing with his hands in his pockets."
@@ -53,14 +56,21 @@ export function StudioSection({
           </div>
         </div>
         <div>
-          <p className={eyebrow}>Meet the photographer</p>
-          <h2 className={h2}>Hi, I&rsquo;m Ian Arzaga</h2>
-          <p className="text-stone mt-6 max-w-xl text-base leading-relaxed whitespace-pre-line">
+          <p data-reveal="text" className={eyebrow}>
+            Meet the photographer
+          </p>
+          <h2 data-reveal="text" className={h2}>
+            Hi, I&rsquo;m Ian Arzaga
+          </h2>
+          <p
+            data-reveal="text"
+            className="text-stone mt-6 max-w-xl text-base leading-relaxed whitespace-pre-line"
+          >
             {settings.aboutText ||
               `I am the photographer and videographer behind Everframe Productions, based in ${homeBase}${settings.serviceArea ? ` and covering ${settings.serviceArea}` : ", and I travel for events across the Philippines"}. Weddings, debuts, corporate events and concerts: my goal is to capture genuine emotions and the small moments you will want to relive.`}
           </p>
           {stats.length > 0 && (
-            <dl className="mt-8 flex gap-10">
+            <dl data-reveal="text" className="mt-8 flex gap-10">
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="text-mute text-xs">{s.label}</dt>
@@ -69,7 +79,7 @@ export function StudioSection({
               ))}
             </dl>
           )}
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div data-reveal="text" className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/portfolio"
               data-magnetic
