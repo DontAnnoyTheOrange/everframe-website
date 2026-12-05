@@ -61,6 +61,8 @@ async function categories() {
 export async function getPortfolio(): Promise<{
   cards: PortfolioCard[];
   categories: { slug: string; name: string }[];
+  /** Every photo of every published project, in the admin's order (used to pick different photos for the services). */
+  imagesByProject: Record<string, PortfolioImage[]>;
 } | null> {
   const db = createPublicClient();
   const cats = await categories();
@@ -122,6 +124,7 @@ export async function getPortfolio(): Promise<{
     categories: cats
       .filter((c) => !c.is_other)
       .map((c) => ({ slug: c.slug, name: c.name })),
+    imagesByProject: Object.fromEntries(images),
   };
 }
 
