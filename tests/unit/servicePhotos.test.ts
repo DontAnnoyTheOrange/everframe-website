@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { pickServicePhotos, type Photo, type PhotoCard } from "./servicePhotos";
+import {
+  pickServicePhotos,
+  type Photo,
+  type PhotoCard,
+} from "../../lib/site/servicePhotos";
 
 const card = (id: string, slug: string, video: string | null = null): PhotoCard => ({
   id,
